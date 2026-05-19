@@ -1,0 +1,391 @@
+.email-link {
+    text-decoration: none;
+    color: #000000;
+    transition: all 0.3s ease;
+    padding: 5px 10px;
+}
+
+.email-link:hover {
+    color: #ddd;
+    background-color: #000000;
+    border-radius: 30px;
+    transition: all 0.5s ease;
+}
+/* Making the webpage parallax */
+.parallax-section {
+    position: relative;
+    z-index: 1;
+    background-color: rgba(255, 255, 255, 0.8) !important;
+    border: 30px solid black;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+
+body, html {
+    height: 100%;
+    margin: 0;
+    overflow-x: hidden;
+}
+    
+h1{
+    font-family: "Montserrat", sans-serif;
+    text-align: center;
+    font-size: 30px;
+    transition: all 0.3s ease;
+    letter-spacing: normal;
+}
+
+
+h1:hover {
+    transform: scale(1.1);
+    text-transform: uppercase;
+    transition: all 0.5s ease;
+    letter-spacing: 8px;
+
+}
+
+p{
+    font-family: "Montserrat", sans-serif;
+}
+
+
+#about {
+    background-color: #f5f5f5  !important;
+}
+
+/*Navbar code */
+
+nav {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 60px 0;
+}
+
+.navbar {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #000000;
+    font-size: 16px;
+    font-family: "Montserrat", sans-serif;
+}
+
+.navbar a:hover{
+    color: #ddd;
+    background-color: #000000;
+    border-radius: 30px;
+    padding: 10px 20px;
+    transition: all 0.5s ease;
+
+}
+/*Navbar code */
+
+.content {
+    text-align: center;
+    max-width: 800px;
+    padding: 20px;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    padding: 20px 0;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+}
+
+.project-thumb {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    background-color: #ddd;
+    background-size: cover;
+    background-position: center;
+    border-radius: 4px;
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.project-thumb:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.project-title {
+    font-family: "Montserrat", sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    margin: 4px 0 0 0;
+}
+
+.project-desc {
+    font-family: "Montserrat", sans-serif;
+    font-size: 13px;
+    color: #444;
+    line-height: 1.5;
+    margin: 0;
+}
+
+@media (max-width: 900px) {
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.project-item-3 {
+    background-image: url('assets/Acquapolis/substack.jpg');
+}
+
+.project-item-1 {
+    background-image: url('assets/Acquapolis/setup\ view\ ii.jpg');
+}
+
+.project-item-2 {
+    background-image: url('assets/firebeneath.png');
+}
+
+.project-item-4 {
+    background-image: url('assets/Acquapolis/livecoding.png');
+}
+
+.experience-section {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.profile-image:hover {
+    transform: scale(1.1);
+    transition: all 0.5s ease;
+}
+
+
+.about-section {
+    display: grid;
+    grid-template-columns: 60% 40%;
+    gap: 40px;
+    align-items: start;
+    text-align: left;
+    width: 100%;
+}
+
+.left-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.right-column {
+    padding-left: 20px;
+    border-left: 1px solid #ddd;
+}
+
+.profile-image {
+    width: 200px;
+    height: 200px;
+    background-image: url('assets/Acquapolis/selfie.jpeg');
+    background-size: cover;
+    background-position: center;
+    margin-bottom: 20px;
+}
+
+.about-content {
+    max-width: 100%;
+}
+
+.about-text {
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.about-text:hover{
+    transform: scale(1.1);
+    transition: all 0.5s ease;
+}
+
+.experience-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.exp-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 22px;
+    font-family: "Montserrat", sans-serif;
+    transition: transform 0.3s ease;
+}
+
+.exp-item:hover {
+    transform: translateX(4px);
+}
+
+.exp-item .material-symbols-outlined {
+    font-size: 28px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.exp-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.exp-role {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.exp-org {
+    font-size: 11px;
+    color: #777;
+    letter-spacing: 0.5px;
+    line-height: 1.5;
+}
+
+h2{
+    font-family: "Montserrat", sans-serif;
+}
+
+h2:hover{
+    transform: scale(1.1);
+    transition: all 0.5s ease;
+
+}
+
+.skills-grid {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.skill-card {
+    flex: 1;
+    min-width: 280px;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.9);
+    text-align: center;
+    transition: all 0.5s ease;
+    font-family: "Montserrat", sans-serif;
+}
+
+.skill-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.skill-card .material-symbols-outlined {
+    font-size: 40px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.skill-card h5 {
+    margin: 10px 0;
+    font-size: 18px;
+}
+
+.skill-card p {
+    line-height: 1.5;
+    font-size: 14px;
+}
+
+/* Mobile stacking */
+@media (max-width: 768px) {
+    .skills-grid {
+        flex-direction: column;
+    }
+}
+
+/* ── Footer ── */
+.site-footer {
+    border: 30px solid black;
+    border-top: none;
+    background: #000;
+    color: #fff;
+    font-family: "Montserrat", sans-serif;
+}
+
+.footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 36px 60px;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.footer-name {
+    font-size: 13px;
+    letter-spacing: 4px;
+    font-weight: 600;
+}
+
+.footer-links {
+    display: flex;
+    gap: 32px;
+}
+
+.footer-links a {
+    color: rgba(255,255,255,0.65);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 1px;
+    transition: color 0.3s;
+}
+
+.footer-links a:hover {
+    color: #fff;
+}
+
+.footer-copy {
+    font-size: 11px;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 1px;
+}
+
+@media (max-width: 768px) {
+    .footer-inner { flex-direction: column; align-items: flex-start; padding: 28px 30px; }
+    .footer-links { flex-direction: column; gap: 12px; }
+}

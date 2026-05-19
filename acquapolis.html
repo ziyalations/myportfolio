@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acquapolis</title>
+    <link rel="stylesheet" href="style2.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- HERO -->
+    <div id="home" class="parallax-section hero-section">
+        <nav>
+            <ul class="navbar">
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="#about">ABOUT</a></li>
+                <li><a href="#gallery">GALLERY</a></li>
+            </ul>
+        </nav>
+        <div class="content">
+            <p class="acq-eyebrow">Interactive Installation · Projection Mapping</p>
+            <h1>ACQUAPOLIS</h1>
+            <br>
+            <p>Welcome to Acquapolis — current population? Fish (so far). An immersive aquarium brought to life through projection mapping, Unity 3D visuals, and touch-sensitive Arduino hardware.</p>
+        </div>
+        <!-- p5 canvas renders behind via script -->
+    </div>
+
+    <!-- ABOUT -->
+    <div id="about" class="parallax-section">
+        <div class="content about-page">
+            <div class="about-intro">
+                <h1>About Acquapolis</h1>
+                <p class="about-text">
+                    Acquapolis came to fruition during a study session. 
+                    In the background, I tend to play music and visual ambience, often mimicking an underwater world, 
+                    because I find corals and fishes fluttering past mesmerising. 
+                    As a result, I thought to create my own underwater world one could interact with.
+                </p>
+            </div>
+
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <span class="material-symbols-outlined">computer</span>
+                    <h5>Projection Mapping</h5>
+                    <p>To realise the projection mapping, I used MadMapper. I wanted to find a way for the audience to interact with the creatures themselves, so I chose to project these videos into fishbowls. Using Spout, I managed to live capture my Unity visuals right into MadMapper.</p>
+                </div>
+                <div class="skill-card">
+                    <span class="material-symbols-outlined">3d_rotation</span>
+                    <h5>3D Development</h5>
+                    <p>For my software, I have used Unity for the foundation of my visuals. From the Unity Asset store, I plucked a number of low-poly aquatic assets, including the decoration of the environment and creatures. I used Navigation AI for the fishes in the bowls, adding hidden waypoints inside, whilst also animating some movements myself.</p>
+                </div>
+                <div class="skill-card">
+                    <span class="material-symbols-outlined">developer_board</span>
+                    <h5>Arduino</h5>
+                    <p>The interactivity aspect takes place with the hardware. Using Arduino Firmata and touch sensors, I bring the spice of interactivity to the aquarium. Each sensor has a role, I connected each analogue pin to a desired outcome. The touch sensors are placed on the bowl, and for example, touching the bowl with the goldfish will trigger the animation of a ripple.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GALLERY -->
+    <div id="gallery" class="parallax-section gallery-section">
+        <div class="content gallery-content">
+            <h1>GALLERY</h1>
+            <div class="acq-gallery">
+
+                <!-- Wide photo top -->
+                <div class="acq-item acq-wide">
+                    <img src="assets/Acquapolis/setup view ii.jpg" alt="Acquapolis full setup">
+                    <span class="acq-caption">Installation overview</span>
+                </div>
+
+                <!-- Setup detail -->
+                <div class="acq-item">
+                    <img src="assets/Acquapolis/setup view i.jpg" alt="Setup detail">
+                    <span class="acq-caption">Setup detail</span>
+                </div>
+
+                <!-- Unity visuals video — click to play -->
+                <div class="acq-item acq-video-wrap" onclick="toggleVid('v1','o1')">
+                    <video id="v1" loop playsinline preload="metadata">
+                        <source src="assets/Acquapolis/Unity visuals.mp4" type="video/mp4">
+                    </video>
+                    <div class="acq-overlay" id="o1">
+                        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        <span>Unity Visuals</span>
+                    </div>
+                </div>
+
+                <!-- Full installation video — click to play, spans full width -->
+                <div class="acq-item acq-wide acq-video-wrap" onclick="toggleVid('v2','o2')">
+                    <video id="v2" loop playsinline preload="metadata">
+                        <source src="assets/Acquapolis/Acquapolis Video.mp4" type="video/mp4">
+                    </video>
+                    <div class="acq-overlay" id="o2">
+                        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        <span>Full Installation</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-name">ZIYA VHORA</div>
+            <div class="footer-links">
+                <a href="mailto:zv2029@nyu.edu">zv2029@nyu.edu</a>
+                <a href="https://www.linkedin.com/in/ziya-vhora" target="_blank">LinkedIn</a>
+                <a href="https://substack.com/@theziyalations" target="_blank">Substack</a>
+            </div>
+            <div class="footer-copy">© 2025 Ziya Vhora</div>
+        </div>
+    </footer>
+
+    <script>
+        // p5 bubble sketch for hero only
+        let bubbles = [];
+        new p5(function(p) {
+            p.setup = function() {
+                let c = p.createCanvas(p.windowWidth, p.windowHeight);
+                c.position(0, 0);
+                c.style('z-index', '0');
+                c.style('pointer-events', 'none');
+                for (let i = 0; i < 20; i++) bubbles.push(new Bubble(p));
+            };
+            p.draw = function() {
+                p.clear();
+                // only draw while hero is in view
+                let hero = document.getElementById('home');
+                let rect = hero.getBoundingClientRect();
+                if (rect.bottom < 0 || rect.top > p.windowHeight) return;
+                for (let b of bubbles) { b.update(); b.draw(); }
+            };
+            p.windowResized = function() {
+                p.resizeCanvas(p.windowWidth, p.windowHeight);
+            };
+
+            function Bubble(p) {
+                this.reset = function() {
+                    this.x = p.random(p.width);
+                    this.y = p.height + p.random(60);
+                    this.r = p.random(4, 14);
+                    this.speed = p.random(0.4, 1.2);
+                    this.drift = p.random(-0.3, 0.3);
+                };
+                this.reset();
+                this.y = p.random(p.height); // scatter on load
+                this.update = function() {
+                    this.y -= this.speed;
+                    this.x += this.drift;
+                    if (this.y < -20) this.reset();
+                };
+                this.draw = function() {
+                    p.noFill();
+                    p.stroke(100, 160, 200, 60);
+                    p.strokeWeight(1);
+                    p.ellipse(this.x, this.y, this.r * 2);
+                };
+            }
+        }, document.getElementById('home'));
+
+        // Video toggle
+        function toggleVid(vidId, overlayId) {
+            const v = document.getElementById(vidId);
+            const o = document.getElementById(overlayId);
+            if (v.paused) {
+                v.play();
+                o.classList.add('acq-overlay-hidden');
+            } else {
+                v.pause();
+                o.classList.remove('acq-overlay-hidden');
+            }
+        }
+    </script>
+</body>
+</html>

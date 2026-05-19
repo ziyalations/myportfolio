@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Fire Beneath</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="thefirebeneath.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- HERO -->
+    <div id="home" class="parallax-section tfb-hero">
+        <nav>
+            <ul class="navbar">
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="#about">ABOUT</a></li>
+                <li><a href="#gallery">GALLERY</a></li>
+            </ul>
+        </nav>
+        <div class="content">
+            <p class="tfb-eyebrow">Final Group Project · Parametric Design · FDM PLA · 3D Printing</p>
+            <h1>THE FIRE BENEATH</h1>
+            <br>
+            <p>A data-driven pavilion that translates real wildfire datasets into a 3D-printed structure through parametric design.</p>
+        </div>
+    </div>
+
+    <!-- ABOUT -->
+    <div id="about" class="parallax-section tfb-about">
+        <div class="content about-page">
+            <div class="about-intro">
+                <h1>About the Project</h1>
+                <p class="about-text">
+                    The Fire Beneath began with a question: what does destruction look like when you give it a form?
+                    Working in a group for our final project, we sourced a real dataset from documented forest fire incidents, 
+                    and we worked with the data regarding the surface area burned.
+                    <br><br>
+                    Each cylinder in the pavilion corresponds to a data point: its height driven by amount of area burnt by the fire, 
+                    its position by geographic spread. As this is a hexagonal piece, each section represent a continent.
+                                   </p>
+            </div>
+
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <span class="material-symbols-outlined">query_stats</span>
+                    <h5>Data Mapping</h5>
+                    <p>Wildfire datasets were cleaned, normalised, and fed directly into Grasshopper as numerical inputs. The spatial distribution and intensity values were mapped onto a parametric surface grid.</p>
+                </div>
+                <div class="skill-card">
+                    <span class="material-symbols-outlined">architecture</span>
+                    <h5>Rhino &amp; Grasshopper</h5>
+                    <p>The pavilion was modelled entirely parametrically in Rhino with Grasshopper, using multiple other plugins. This allows for the entire form to be regenerated instantly by adjusting a single data slider.</p>
+                </div>
+                <div class="skill-card">
+                    <span class="material-symbols-outlined">print</span>
+                    <h5>FDM PLA Printing</h5>
+                    <p>The finalised geometry was segmented into printable modules and fabricated using FDM printers with PLA filament.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GALLERY -->
+    <div id="gallery" class="parallax-section tfb-gallery-section gallery-section">
+        <div class="content gallery-content">
+            <h1>GALLERY</h1>
+
+            <div class="tfb-gallery">
+
+                <!-- Physical model — hero shot, full width -->
+                <div class="acq-item acq-wide tfb-item-tall">
+                    <img src="assets/Acquapolis/front-view.jpeg" alt="Physical 3D printed pavilion model">
+                    <span class="acq-caption">3D printed pavilion — FDM PLA</span>
+                </div>
+
+                <!-- Two renders side by side -->
+                <div class="acq-item tfb-item">
+                    <img src="assets/Acquapolis/SCREENSHOT1.png" alt="Rhino render — side view">
+                    <span class="acq-caption">Digital render — side view</span>
+                </div>
+
+                <div class="acq-item tfb-item">
+                    <img src="assets/Acquapolis/front-view.jpeg" alt="Rhino render — front view">
+                    <span class="acq-caption">Digital render — front view</span>
+                </div>
+
+                <!-- Form generation video — full width, click to play -->
+                <div class="acq-item acq-wide tfb-item-video acq-video-wrap" onclick="toggleVid('tfv1','tfo1')">
+                    <video id="tfv1" loop playsinline preload="metadata">
+                        <source src="assets/Acquapolis/form-generation.mp4" type="video/mp4">
+                    </video>
+                    <div class="acq-overlay tfb-overlay" id="tfo1">
+                        <div class="tfb-play-icon">
+                            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        </div>
+                        <span class="tfb-play-label">Grasshopper form generation</span>
+                    </div>
+                    <span class="tfb-video-badge">VIDEO</span>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <section class="pdf-section">
+    <div class="pdf-wrap">
+        <h2 class="pdf-title">PDF</h2>
+
+        <embed
+            src="assets/DIGITAL%20MATTER%20BOOKLET%20PROJECT%203%20-%20STEFANIA%20AND%20ZIYA.pdf"
+            type="application/pdf"
+            class="pdf-preview">
+    </div>
+</section>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-name">ZIYA VHORA</div>
+            <div class="footer-links">
+                <a href="mailto:zv2029@nyu.edu">zv2029@nyu.edu</a>
+                <a href="https://www.linkedin.com/in/ziya-vhora" target="_blank">LinkedIn</a>
+                <a href="https://substack.com/@theziyalations" target="_blank">Substack</a>
+            </div>
+            <div class="footer-copy">© 2025 Ziya Vhora</div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function toggleVid(vidId, overlayId) {
+            const v = document.getElementById(vidId);
+            const o = document.getElementById(overlayId);
+            if (v.paused) {
+                v.play();
+                o.classList.add('acq-overlay-hidden');
+            } else {
+                v.pause();
+                o.classList.remove('acq-overlay-hidden');
+            }
+        }
+    </script>
+</body>
+</html>

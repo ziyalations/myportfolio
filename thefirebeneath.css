@@ -1,0 +1,219 @@
+/* ── The Fire Beneath — warm tones layered on top of style.css ── */
+
+.tfb-eyebrow {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0.65;
+    margin-bottom: 10px;
+}
+
+/* Hero: physical model photo as background */
+.tfb-hero {
+    background-image: url('assets/Acquapolis/front-view.jpeg') !important;
+    background-color: rgba(18, 12, 6, 0.72) !important;
+    background-blend-mode: multiply !important;
+}
+
+.tfb-hero .content,
+.tfb-hero h1,
+.tfb-hero p {
+    color: #f5ede0;
+}
+
+.tfb-hero .navbar a {
+    color: #f5ede0;
+}
+
+.tfb-hero .navbar a:hover {
+    color: #1c120a;
+    background-color: #f5ede0;
+}
+
+/* About: off-white warm */
+.tfb-about {
+    background-color: #faf7f2 !important;
+}
+
+.tfb-about .about-text em {
+    font-style: italic;
+    color: #c0541a;
+}
+
+/* Accent colour on skill card icons */
+.tfb-about .skill-card .material-symbols-outlined {
+    color: #c0541a;
+}
+
+/* Gallery section */
+.tfb-gallery-section {
+    background-color: #f0ebe3 !important;
+    height: auto !important;
+    min-height: 100vh;
+    align-items: flex-start !important;
+    padding-top: 80px;
+    padding-bottom: 60px;
+}
+
+/* Gallery grid:
+   row 1 — full-width physical model photo
+   row 2 — two renders side by side
+   row 3 — full-width form-generation video  */
+.tfb-gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.tfb-gallery .acq-wide {
+    grid-column: 1 / -1;
+}
+
+/* Heights */
+.tfb-item-tall {
+    height: 500px;
+}
+
+.tfb-item {
+    height: 320px;
+    overflow: hidden;
+    position: relative;
+}
+
+.tfb-item-video {
+    height: 400px;
+}
+
+/* Shared image behaviour */
+.tfb-gallery .acq-item {
+    overflow: hidden;
+    position: relative;
+    background: #ddd;
+}
+
+.tfb-gallery .acq-item img,
+.tfb-gallery .acq-item video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.tfb-gallery .acq-item:hover img,
+.tfb-gallery .acq-item:hover video {
+    transform: scale(1.03);
+}
+
+/* Caption on hover */
+.acq-caption {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 10px 16px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.5));
+    color: #fff;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0;
+    transition: opacity 0.4s;
+    font-family: "Montserrat", sans-serif;
+}
+
+.tfb-gallery .acq-item:hover .acq-caption {
+    opacity: 1;
+}
+
+/* Video overlay */
+.tfb-overlay {
+    flex-direction: column;
+    gap: 10px;
+    background: rgba(18, 12, 6, 0.45);
+}
+
+.tfb-play-icon svg {
+    width: 52px;
+    height: 52px;
+    fill: #f5ede0;
+    transition: transform 0.3s ease;
+}
+
+.tfb-item-video:hover .tfb-play-icon svg {
+    transform: scale(1.1);
+}
+
+.tfb-play-label {
+    font-family: "Montserrat", sans-serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #f5ede0;
+}
+
+/* VIDEO badge */
+.tfb-video-badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: rgba(245, 237, 224, 0.15);
+    border: 1px solid rgba(245, 237, 224, 0.45);
+    color: #f5ede0;
+    font-family: "Montserrat", sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    padding: 4px 10px;
+    border-radius: 2px;
+    backdrop-filter: blur(4px);
+    pointer-events: none;
+    z-index: 3;
+}
+
+
+.pdf-section {
+    background-color: #faf7f2;
+    padding: 80px 20px 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.pdf-wrap {
+    width: min(100%, 980px);
+    margin: 0 auto;
+    text-align: center;
+}
+
+.pdf-title {
+    margin-bottom: 24px;
+    font-family: "Montserrat", sans-serif;
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #1c120a;
+    opacity: 0.75;
+}
+
+.pdf-preview {
+    display: block;
+    width: 100%;
+    height: 75vh;
+    min-height: 600px;
+    max-height: 900px;
+    border: none;
+    border-radius: 14px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+    background: #fff;
+}
+
+@media (max-width: 768px) {
+    .pdf-section {
+        padding: 60px 16px 80px;
+    }
+
+    .pdf-preview {
+        height: 70vh;
+        min-height: 480px;
+        border-radius: 10px;
+    }
+}

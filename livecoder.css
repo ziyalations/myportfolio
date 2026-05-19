@@ -1,0 +1,151 @@
+/* ── Live Coder — dark, electric tones ── */
+
+.lc-eyebrow {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0.65;
+    margin-bottom: 10px;
+}
+
+.lc-hero {
+    background-color: rgba(5, 5, 20, 0.92) !important;
+}
+
+.lc-hero .content,
+.lc-hero h1,
+.lc-hero p {
+    color: #e8e8ff;
+}
+
+.lc-hero .navbar a {
+    color: #e8e8ff;
+}
+
+.lc-hero .navbar a:hover {
+    color: #050514;
+    background-color: #e8e8ff;
+}
+
+.lc-about {
+    background-color: #f5f5fa !important;
+}
+
+.lc-about .skill-card .material-symbols-outlined {
+    color: #5040c0;
+}
+
+.lc-gallery-section {
+    background-color: #ededf5 !important;
+}
+
+/* Two-column gallery: image left, video right */
+.lc-gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.lc-gallery .acq-item {
+    height: 400px;
+    overflow: hidden;
+    position: relative;
+}
+
+.lc-gallery .acq-item img,
+.lc-gallery .acq-item video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+@media (max-width: 768px) {
+    .lc-gallery {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ── Gallery hover & video improvements ── */
+
+/* Image: show caption on hover */
+.lc-img-item .acq-caption {
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+.lc-img-item:hover .acq-caption {
+    opacity: 1;
+}
+
+/* Dim image slightly on hover to feel interactive */
+.lc-img-item img {
+    transition: transform 0.5s ease, filter 0.4s ease;
+}
+.lc-img-item:hover img {
+    transform: scale(1.03);
+    filter: brightness(0.85);
+}
+
+/* VIDEO badge — always visible top-right corner */
+.lc-video-badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.4);
+    color: #fff;
+    font-family: "Montserrat", sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    padding: 4px 10px;
+    border-radius: 2px;
+    backdrop-filter: blur(4px);
+    pointer-events: none;
+    z-index: 3;
+}
+
+/* Overlay layout */
+.lc-overlay {
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+}
+
+.lc-play-icon svg {
+    width: 56px;
+    height: 56px;
+    fill: #fff;
+    transition: transform 0.3s ease;
+}
+
+.lc-vid-item:hover .lc-play-icon svg {
+    transform: scale(1.12);
+}
+
+.lc-play-label {
+    font-family: "Montserrat", sans-serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+/* Volume hint */
+.lc-volume-hint {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: "Montserrat", sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,0.7);
+    border-top: 1px solid rgba(255,255,255,0.2);
+    padding-top: 10px;
+    margin-top: 4px;
+}
+
+.lc-volume-hint .material-symbols-outlined {
+    font-size: 16px;
+    color: rgba(255,255,255,0.7);
+}

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Coding</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="livecoder.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- HERO -->
+    <div id="home" class="parallax-section lc-hero">
+        <nav>
+            <ul class="navbar">
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="#about">ABOUT</a></li>
+                <li><a href="#gallery">GALLERY</a></li>
+            </ul>
+        </nav>
+        <div class="content">
+            <p class="lc-eyebrow">Final Group Project · Live Performance · Audio-Visual</p>
+            <h1>LIVE CODING</h1>
+            <br>
+            <p>A collaborative final project in live coding performance — using Hydra for real-time visual synthesis, TidalCycles for algorithmic music, and MIDI controllers to blur the line between code and live performance.</p>
+        </div>
+    </div>
+
+    <!-- ABOUT -->
+    <div id="about" class="parallax-section lc-about">
+        <div class="content about-page">
+            <div class="about-intro">
+                <h1>About the Project</h1>
+                <p class="about-text">
+                    This final group project taughr me how code, sound, and performance can actually co-exist, and how I am capable of improv.
+                    Live coding treats the act of writing code as the performance itself — the screen is projected, 
+                    the audience watches the logic unfold, and the output is music and visuals that evolve as we type.
+                </p>
+            </div>
+
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <span class="material-symbols-outlined">gradient</span>
+                    <h5>Hydra</h5>
+                    <p>Hydra is a browser-based live coding environment for visual synthesis. I generated and manipulated real-time visuals. I had written and edited live during the performance.</p>
+                </div>
+                <div class="skill-card">
+                    <span class="material-symbols-outlined">music_note</span>
+                    <h5>TidalCycles</h5>
+                    <p>TidalCycles is a pattern-based live coding language for music. Running inside SuperCollider, it allowed us to write rhythmic and melodic patterns as code, and we modified them on the fly.</p>
+                </div>
+                <div class="skill-card">
+                    <span class="material-symbols-outlined">piano</span>
+                    <h5>MIDI &amp; Performance</h5>
+                    <p>MIDI controllers are interesting! They let us manipulate the performance physically as well as textually. This was a key component in creating this collaborative audio-visual set.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GALLERY -->
+    <div id="gallery" class="parallax-section lc-gallery-section gallery-section">
+        <div class="content gallery-content">
+            <h1>GALLERY</h1>
+            <div class="lc-gallery">
+
+                <!-- Code / projection photo -->
+                <div class="acq-item lc-img-item">
+                    <img src="assets/Acquapolis/livecoding.png" alt="Live coding projection">
+                    <span class="acq-caption">Code &amp; projection</span>
+                </div>
+
+                <!-- Performance video — click to play, unmuted -->
+                <div class="acq-item acq-video-wrap lc-vid-item" onclick="toggleVid('lcv1','lco1')">
+                    <video id="lcv1" loop playsinline preload="metadata">
+                        <source src="assets/Acquapolis/livecoding.mp4" type="video/mp4">
+                    </video>
+
+                    <!-- Overlay shown before play -->
+                    <div class="acq-overlay lc-overlay" id="lco1">
+                        <div class="lc-play-icon">
+                            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        </div>
+                        <span class="lc-play-label">Live performance</span>
+                        <span class="lc-volume-hint">
+                            <span class="material-symbols-outlined">volume_up</span>
+                            Turn on volume before playing
+                        </span>
+                    </div>
+
+                    <!-- "VIDEO" badge always visible -->
+                    <span class="lc-video-badge">VIDEO</span>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-name">ZIYA VHORA</div>
+            <div class="footer-links">
+                <a href="mailto:zv2029@nyu.edu">zv2029@nyu.edu</a>
+                <a href="https://www.linkedin.com/in/ziya-vhora" target="_blank">LinkedIn</a>
+                <a href="https://substack.com/@theziyalations" target="_blank">Substack</a>
+            </div>
+            <div class="footer-copy">© 2025 Ziya Vhora</div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function toggleVid(vidId, overlayId) {
+            const v = document.getElementById(vidId);
+            const o = document.getElementById(overlayId);
+            if (v.paused) {
+                v.play();
+                o.classList.add('acq-overlay-hidden');
+            } else {
+                v.pause();
+                o.classList.remove('acq-overlay-hidden');
+            }
+        }
+    </script>
+</body>
+</html>
