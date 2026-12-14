@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capstone · Skill Issue Arcade</title>
+    <link rel="stylesheet" href="capstone.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Montserrat&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.js"></script>
+</head>
+<body>
+
+    <div class="crt"></div>
+
+    <nav class="cap-nav">
+        <a href="index.html">&larr; HOME</a>
+        <a href="#concept">CONCEPT</a>
+        <a href="#prototypes">PROTOTYPES</a>
+        <a href="#process">PROCESS</a>
+        <a href="#tech">TECH</a>
+    </nav>
+
+    <!-- HERO -->
+    <header id="home" class="cap-hero">
+        <div id="hero-canvas"></div>
+        <div class="hero-content">
+            <p class="cap-eyebrow">Capstone &middot; Interactive Media Arcade</p>
+            <h1 class="glitch" data-text="TITLE / TBD">TITLE / TBD</h1>
+            <p class="hero-sub">A retro arcade where your senses can't be trusted.</p>
+            <p class="insert-coin">&gt; INSERT COIN TO BEGIN_</p>
+            <a href="#prototypes" class="arcade-btn">START</a>
+        </div>
+    </header>
+
+    <!-- CONCEPT -->
+    <section id="concept" class="cap-section">
+        <div class="cap-inner">
+            <h2 class="section-title">// THE CONCEPT</h2>
+            <p class="lead">
+                My capstone explores the distortion of the senses, and the ambiguity that distortion creates.
+                It takes the form of a retro arcade in purple and pink, where each cabinet interferes with
+                one sense: touch, sight or hearing.
+            </p>
+        </div>
+    </section>
+
+    <!-- PROTOTYPES -->
+    <section id="prototypes" class="cap-section alt">
+        <div class="cap-inner wide">
+            <h2 class="section-title">// SELECT YOUR SENSE</h2>
+            <div class="proto-grid">
+
+                <article class="proto-card">
+                    <div class="proto-media placeholder">
+                        <!-- Replace with: <img src="touch-prototype.jpg" alt="Touch prototype"> -->
+                        <span>IMAGE COMING SOON</span>
+                    </div>
+                    <div class="proto-body">
+                        <span class="player">P1 &middot; TOUCH</span>
+                        <h3>Touch Prototype</h3>
+                        <p>Description coming soon...</p>
+                    </div>
+                </article>
+
+                <article class="proto-card">
+                    <div class="proto-media placeholder">
+                        <!-- Replace with: <img src="sight-prototype.jpg" alt="Sight prototype"> -->
+                        <span>IMAGE COMING SOON</span>
+                    </div>
+                    <div class="proto-body">
+                        <span class="player">P2 &middot; SIGHT</span>
+                        <h3>Sight Prototype &mdash; Skill Issue</h3>
+                        <p> Description comning soon....</p>
+                    </div>
+                </article>
+
+                <article class="proto-card">
+                    <div class="proto-media placeholder">
+                        <!-- Replace with: <img src="audio-prototype.jpg" alt="Auditory prototype"> -->
+                        <span>IMAGE COMING SOON</span>
+                    </div>
+                    <div class="proto-body">
+                        <span class="player">P3 &middot; HEARING</span>
+                        <h3>Auditory Prototype</h3>
+                        <p>Description coming soon.</p>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- TECH -->
+    <section id="tech" class="cap-section alt">
+        <div class="cap-inner wide">
+            <h2 class="section-title">// HARDWARE &amp; SOFTWARE</h2>
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <span class="material-symbols-outlined">sensors</span>
+                    <h5>Distance Sensors</h5>
+                    <p>Detect how close participants are and trigger the distortions.</p>
+                </div>
+                <div class="tech-card">
+                    <span class="material-symbols-outlined">developer_board</span>
+                    <h5>Arduino</h5>
+                    <p>Reads the sensors and controls the physical installation.</p>
+                </div>
+                <div class="tech-card">
+                    <span class="material-symbols-outlined">videocam</span>
+                    <h5>Webcam &amp; Dithering</h5>
+                    <p>A delayed, dithered live feed that mediates sight.</p>
+                </div>
+                <div class="tech-card">
+                    <span class="material-symbols-outlined">lightbulb</span>
+                    <h5>LED Strips</h5>
+                    <p>Light the box for the camera and set the arcade glow.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="cap-footer">
+        <div class="footer-name">ZIYA VHORA</div>
+        <div class="footer-links">
+            <a href="mailto:zv2029@nyu.edu">zv2029@nyu.edu</a>
+            <a href="https://www.linkedin.com/in/ziya-vhora" target="_blank">LinkedIn</a>
+            <a href="https://substack.com/@theziyalations" target="_blank">Substack</a>
+        </div>
+        <div class="footer-copy">Ziya Vhora &middot; </div>
+    </footer>
+
+    <script>
+        new p5(function (p) {
+            const px = 14;
+            let cols, rows, host;
+            p.setup = function () {
+                host = document.getElementById('home');
+                let c = p.createCanvas(host.offsetWidth, host.offsetHeight);
+                c.parent('hero-canvas');
+                p.noStroke();
+                p.frameRate(20);
+                cols = Math.ceil(p.width / px);
+                rows = Math.ceil(p.height / px);
+            };
+            const bayer = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]];
+            p.draw = function () {
+                p.background(15, 4, 36);
+                const t = p.frameCount * 0.05;
+                for (let y = 0; y < rows; y++) {
+                    for (let x = 0; x < cols; x++) {
+                        const d = p.dist(x * px, y * px, p.mouseX, p.mouseY);
+                        const near = p.constrain(1 - d / 320, 0, 1);
+                        let v = (p.sin(x * 0.25 + t) + p.cos(y * 0.2 - t * 1.3) + 2) / 4;
+                        v = v * 0.55 + near * 0.6;
+                        const th = bayer[y % 4][x % 4] / 16;
+                        if (v > th) {
+                            const pink = (x + y + p.frameCount) % 7 < 3 + near * 4;
+                            p.fill(pink ? p.color(255, 60, 172, 120) : p.color(140, 80, 255, 120));
+                            const jx = near > 0.5 ? p.random(-3, 3) : 0;
+                            p.rect(x * px + jx, y * px, px - 2, px - 2);
+                        }
+                    }
+                }
+            };
+            p.windowResized = function () {
+                p.resizeCanvas(host.offsetWidth, host.offsetHeight);
+                cols = Math.ceil(p.width / px);
+                rows = Math.ceil(p.height / px);
+            };
+        });
+    </script>
+</body>
+</html>
