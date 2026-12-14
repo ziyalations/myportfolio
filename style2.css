@@ -154,7 +154,7 @@ nav {
 .project-item-1 {
     height: 200px;
     width: 300px;
-    background-image: url('assets/Acquapolis/setup\ view\ ii.jpg');
+    background-image: url('setup view ii.jpg');
     background-size: cover;
     background-position: center;
     color: transparent;
@@ -314,7 +314,7 @@ nav {
 }
 /* ── Acquapolis hero: setup photo as background ── */
 .hero-section {
-    background-image: url('assets/Acquapolis/setup\ view\ i.jpg') !important;
+    background-image: url('setup view i.jpg') !important;
     background-color: rgba(0, 0, 0, 0.45) !important;
     background-blend-mode: darken !important;
 }
