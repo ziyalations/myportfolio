@@ -164,11 +164,11 @@ nav {
 }
 
 .project-item-3 {
-    background-image: url('assets/Acquapolis/substack.jpg');
+    background-image: url('substack.jpg');
 }
 
 .project-item-1 {
-    background-image: url('assets/Acquapolis/setup\ view\ ii.jpg');
+    background-image: url('setup view ii.jpg');
 }
 
 .project-item-2 {
@@ -176,7 +176,7 @@ nav {
 }
 
 .project-item-4 {
-    background-image: url('assets/Acquapolis/livecoding.png');
+    background-image: url('livecoding.png');
 }
 
 .experience-section {
@@ -215,7 +215,7 @@ nav {
 .profile-image {
     width: 200px;
     height: 200px;
-    background-image: url('assets/Acquapolis/selfie.jpeg');
+    background-image: url('selfie.jpeg');
     background-size: cover;
     background-position: center;
     margin-bottom: 20px;
